@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PharmStock - Offline Mode</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+      width: 100%;
+      padding: 40px 30px;
+      text-align: center;
+    }
+
+    .icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      background: #f0f4ff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    h1 {
+      color: #1a202c;
+      font-size: 28px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    p {
+      color: #718096;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .status {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 16px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .status h3 {
+      color: #92400e;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .status p {
+      color: #b45309;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .features {
+      background: #f9fafb;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .features h3 {
+      color: #1a202c;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .features ul {
+      list-style: none;
+    }
+
+    .features li {
+      color: #4b5563;
+      font-size: 14px;
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .features li:last-child {
+      border-bottom: none;
+    }
+
+    .features li:before {
+      content: "✓ ";
+      color: #10b981;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #5568d3;
+    }
+
+    .footer {
+      color: #a0aec0;
+      font-size: 13px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .icon {
+        width: 70px;
+        height: 70px;
+        font-size: 35px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">📱</div>
+    <h1>PharmStock Offline Mode</h1>
+    <p>You're currently viewing PharmStock in offline mode. Your data is safe and synced locally.</p>
+
+    <div class="status">
+      <h3>Connection Status</h3>
+      <p id="status">Reconnecting...</p>
+    </div>
+
+    <div class="features">
+      <h3>What You Can Do:</h3>
+      <ul>
+        <li>View your medicine inventory</li>
+        <li>Add and edit medicines</li>
+        <li>Search and filter medicines</li>
+        <li>Generate reports</li>
+        <li>All data syncs when online</li>
+      </ul>
+    </div>
+
+    <button onclick="checkConnection()">Try Reconnecting</button>
+    <button onclick="goHome()" style="margin-top: 8px; background: #e5e7eb; color: #1a202c;">Go to PharmStock</button>
+
+    <div class="footer">
+      <p>Last updated: <span id="lastSync">Just now</span></p>
+    </div>
+  </div>
+
+  <script>
+    function updateStatus() {
+      const statusEl = document.getElementById('status');
+      if (navigator.onLine) {
+        statusEl.textContent = 'Online - Reconnected!';
+        statusEl.style.color = '#065f46';
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 2000);
+      } else {
+        statusEl.textContent = 'Offline - Working in local mode';
+        statusEl.style.color = '#b45309';
+      }
+    }
+
+    function checkConnection() {
+      updateStatus();
+    }
+
+    function goHome() {
+      window.location.href = '/';
+    }
+
+    // Check connection on load and listen for changes
+    updateStatus();
+    window.addEventListener('online', updateStatus);
+    window.addEventListener('offline', updateStatus);
+
+    // Update last sync time
+    const lastSync = localStorage.getItem('lastSync');
+    if (lastSync) {
+      document.getElementById('lastSync').textContent = new Date(parseInt(lastSync)).toLocaleTimeString();
+    }
+  </script>
+</body>
+</html>
